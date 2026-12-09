@@ -1,0 +1,9 @@
+{
+  "node": "puppet",
+  "last_run": 1701121800,
+  "status": "changed",
+  "changed_resources": 3,
+  "failed_resources": 0,
+  "drift_detected": false,
+  "summary": "3 resources changed"
+}

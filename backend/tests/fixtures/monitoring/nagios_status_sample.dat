@@ -1,0 +1,5 @@
+# Sample Nagios status fixture
+# Format: host;service;status_code;last_check_epoch;plugin_output;perf_data
+host1;HTTP;0;1701120000;HTTP OK;time=0.045s
+host1;Swap;2;1701120600;SWAP USAGE CRITICAL - no swap configured; 
+host2;MySQL;0;1701121200;MySQL OK;connections=5

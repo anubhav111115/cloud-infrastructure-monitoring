@@ -1,0 +1,64 @@
+{
+  "_comment": "Project: Cloud Infrastructure Automation and Intelligent Server Monitoring System (INT333)",
+  "_instruction": "Copy this template or update the inventory file once AWS EC2 discovery is complete. Do not commit actual credentials.",
+  "project_metadata": {
+    "project_name": "Cloud Infrastructure Automation and Intelligent Server Monitoring System",
+    "course_code": "INT333",
+    "environment": "AWS Cloud Production-Simulation"
+  },
+  "aws_infrastructure": {
+    "aws_region": "us-east-1",
+    "vpc_id": "vpc-xxxxxxxxxxxxxxxxx",
+    "security_group_id": "sg-xxxxxxxxxxxxxxxxx",
+    "key_pair_name": "your-ec2-keypair"
+  },
+  "instances": {
+    "management_server": {
+      "role": "Management Server (Puppet Server + Nagios Core)",
+      "instance_id": "i-0xxxxxxxxxxxxxxxxx",
+      "instance_name": "mgmt-server",
+      "os_distribution": "Ubuntu",
+      "os_version": "22.04 LTS",
+      "instance_type": "t2.medium",
+      "public_ip": "PLACEHOLDER_MGMT_PUBLIC_IP",
+      "private_ip": "PLACEHOLDER_MGMT_PRIVATE_IP",
+      "hostname": "mgmt.internal.local",
+      "services_to_host": [
+        "puppetserver (Port 8140)",
+        "nagios-core (Port 80/nagios)",
+        "apache2-for-nagios-web-ui"
+      ]
+    },
+    "web_server": {
+      "role": "Web Server (Puppet Agent + Apache HTTP Server)",
+      "instance_id": "i-0xxxxxxxxxxxxxxxxx",
+      "instance_name": "web-server",
+      "os_distribution": "Ubuntu",
+      "os_version": "22.04 LTS",
+      "instance_type": "t2.micro",
+      "public_ip": "PLACEHOLDER_WEB_PUBLIC_IP",
+      "private_ip": "PLACEHOLDER_WEB_PRIVATE_IP",
+      "hostname": "web.internal.local",
+      "services_to_host": [
+        "puppet-agent",
+        "apache2 (Port 80)",
+        "custom-homepage"
+      ]
+    },
+    "database_server": {
+      "role": "Database Server (Puppet Agent + MySQL Server)",
+      "instance_id": "i-0xxxxxxxxxxxxxxxxx",
+      "instance_name": "db-server",
+      "os_distribution": "Ubuntu",
+      "os_version": "22.04 LTS",
+      "instance_type": "t2.micro",
+      "public_ip": "PLACEHOLDER_DB_PUBLIC_IP",
+      "private_ip": "PLACEHOLDER_DB_PRIVATE_IP",
+      "hostname": "db.internal.local",
+      "services_to_host": [
+        "puppet-agent",
+        "mysql-server (Port 3306 - Private Internal Access Only)"
+      ]
+    }
+  }
+}

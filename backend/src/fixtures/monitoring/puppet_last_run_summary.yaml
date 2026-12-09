@@ -1,0 +1,12 @@
+version:
+  puppet: "7.0.0"
+time:
+  last_run: 1748167200
+status: "changed"
+corrective_change: false
+resources:
+  changed: 0
+  failed: 0
+  out_of_sync: 0
+  total: 5
+host: appserver

@@ -1,0 +1,144 @@
+-- 001_initial.sql – creates all tables for Phase 2
+-- This file can be executed with `mysql -u root -p < 001_initial.sql`
+
+-- Authentication & RBAC tables
+CREATE TABLE IF NOT EXISTS roles (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(32) NOT NULL UNIQUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS permissions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  key_name VARCHAR(64) NOT NULL UNIQUE,
+  description TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS role_permissions (
+  role_id INT NOT NULL,
+  permission_id INT NOT NULL,
+  PRIMARY KEY (role_id, permission_id),
+  FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE CASCADE,
+  FOREIGN KEY (permission_id) REFERENCES permissions(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS admin_users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role_id INT NOT NULL,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (role_id) REFERENCES roles(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS user_sessions (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  refresh_token_hash CHAR(64) NOT NULL,
+  user_agent VARCHAR(255),
+  ip_address VARCHAR(45),
+  expires_at DATETIME NOT NULL,
+  is_revoked BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES admin_users(id) ON DELETE CASCADE,
+  INDEX (refresh_token_hash)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS login_attempts (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT,
+  email VARCHAR(255),
+  ip_address VARCHAR(45),
+  attempted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  success BOOLEAN,
+  INDEX (email, ip_address)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS password_reset_tokens (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  used BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES admin_users(id) ON DELETE CASCADE,
+  UNIQUE (token_hash)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS email_verification_tokens (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  used BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES admin_users(id) ON DELETE CASCADE,
+  UNIQUE (token_hash)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS activity_logs (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT,
+  action VARCHAR(64) NOT NULL,
+  details TEXT,
+  ip_address VARCHAR(45),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES admin_users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- Infrastructure monitoring tables
+CREATE TABLE IF NOT EXISTS servers (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  hostname VARCHAR(64) NOT NULL UNIQUE,
+  role VARCHAR(32) NOT NULL,
+  private_ip VARCHAR(45) NOT NULL,
+  public_ip VARCHAR(45),
+  os VARCHAR(64),
+  cpu VARCHAR(32),
+  ram VARCHAR(32),
+  puppet_managed BOOLEAN NOT NULL DEFAULT FALSE,
+  last_seen TIMESTAMP NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS monitored_services (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  server_id INT NOT NULL,
+  name VARCHAR(64) NOT NULL,
+  check_command VARCHAR(128),
+  state ENUM('OK','WARNING','CRITICAL','UNKNOWN') DEFAULT 'UNKNOWN',
+  last_check TIMESTAMP NULL,
+  last_state_change TIMESTAMP NULL,
+  response_time_ms INT,
+  output TEXT,
+  FOREIGN KEY (server_id) REFERENCES servers(id) ON DELETE CASCADE,
+  UNIQUE (server_id, name)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS incidents (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  service_id INT NOT NULL,
+  severity ENUM('LOW','MEDIUM','HIGH','CRITICAL') NOT NULL,
+  status ENUM('OPEN','ACKNOWLEDGED','RESOLVED','CLOSED') DEFAULT 'OPEN',
+  detection_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  acknowledgment_time TIMESTAMP NULL,
+  resolution_time TIMESTAMP NULL,
+  notes TEXT,
+  FOREIGN KEY (service_id) REFERENCES monitored_services(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS monitoring_snapshots (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  server_id INT NOT NULL,
+  service_id INT NOT NULL,
+  captured_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  state ENUM('OK','WARNING','CRITICAL','UNKNOWN') NOT NULL,
+  response_time_ms INT,
+  FOREIGN KEY (server_id) REFERENCES servers(id) ON DELETE CASCADE,
+  FOREIGN KEY (service_id) REFERENCES monitored_services(id) ON DELETE CASCADE,
+  INDEX (captured_at)
+) ENGINE=InnoDB;

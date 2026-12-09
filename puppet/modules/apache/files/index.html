@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Infrastructure Automation & Server Monitoring</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-green: #34d399;
+            --accent-purple: #a855f7;
+            --border-color: #334155;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-blue);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            margin-bottom: 0.75rem;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-blue);
+        }
+        .card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .card ul {
+            list-style: none;
+        }
+        .card li {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+        .card li strong {
+            color: var(--text-primary);
+        }
+        .info-panel {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-blue);
+            border-radius: 6px;
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .info-panel h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        .info-panel p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+        footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span class="badge">INT333 Advanced Configuration Management</span>
+            <h1>Cloud Infrastructure Automation &amp; Intelligent Server Monitoring</h1>
+            <p class="subtitle">Automated Desired-State Deployment via Puppet Core 9</p>
+        </header>
+
+        <section class="info-panel">
+            <h3>Automated Configuration Management Status</h3>
+            <p>This virtual host and document root are declaratively managed by <strong>Puppet Server</strong>. Local configuration drift, file modifications, or service interruptions are automatically rectified when the Puppet Agent runs and applies the compiled catalog from the Management node.</p>
+        </section>
+
+        <main class="grid">
+            <article class="card">
+                <h2>Node Identity</h2>
+                <ul>
+                    <li><strong>Hostname:</strong> appserver</li>
+                    <li><strong>Operating System:</strong> Ubuntu 24.04 LTS</li>
+                    <li><strong>Managed Role:</strong> Web &amp; Database Node</li>
+                    <li><strong>Control Plane:</strong> Puppet Server 9 (mgmt)</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h2>Managed Web Tier</h2>
+                <ul>
+                    <li><strong>Daemon:</strong> Apache HTTP Server (apache2)</li>
+                    <li><strong>Port:</strong> TCP 80 (HTTP)</li>
+                    <li><strong>Index Document:</strong> /var/www/html/index.html</li>
+                    <li><strong>Management Policy:</strong> Idempotent file &amp; service</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h2>Managed Database Tier</h2>
+                <ul>
+                    <li><strong>Daemon:</strong> MySQL Server (mysql-server)</li>
+                    <li><strong>Listening Port:</strong> TCP 3306</li>
+                    <li><strong>Network Interface:</strong> 172.31.39.58 (Private VPC)</li>
+                    <li><strong>Security:</strong> Restricted to Management EC2 (172.31.12.154) via private networking and AWS Security Group rules</li>
+                </ul>
+            </article>
+        </main>
+
+        <footer>
+            <p>B.Tech Computer Science &amp; Engineering | INT333 Cloud Infrastructure Automation Project</p>
+            <p>Intelligent Server Monitoring via Nagios Core planned in subsequent project stages</p>
+        </footer>
+    </div>
+</body>
+</html>
